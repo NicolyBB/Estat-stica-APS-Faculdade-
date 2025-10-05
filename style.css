@@ -1,0 +1,240 @@
+/* 1. VARIÁVEIS E ESTILOS GERAIS */
+/* :root é usado para declarar variáveis globais de CSS. Facilita a alteração de cores e outros valores em todo o site de uma só vez. */
+:root {
+    --cor-primaria: #005f73;      /* Um azul-petróleo escuro para títulos e cabeçalhos */
+    --cor-secundaria: #0a9396;   /* Um tom de ciano para botões ativos e ícones */
+    --cor-destaque: #ee9b00;      /* Um tom de laranja/âmbar para destacar dados importantes */
+    --cor-fundo: #f4f7f6;         /* Um cinza muito claro para o fundo da página */
+    --cor-texto: #333;           /* Cor padrão do texto */
+    --cor-card: #ffffff;         /* Branco para o fundo dos cards */
+    --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.07); /* Sombra suave para os cards */
+    --borda-radius: 12px;        /* Raio para arredondar as bordas dos cards e botões */
+}
+
+/* Reset básico para garantir que a página ocupe toda a tela sem margens inesperadas. */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Estilo principal do corpo da página */
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Define a fonte principal */
+    background-color: var(--cor-fundo); /* Usa a variável de cor de fundo */
+    color: var(--cor-texto);           /* Usa a variável de cor de texto */
+}
+
+/* 2. CABEÇALHO E RODAPÉ */
+/* Estilização do cabeçalho superior */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--cor-card);
+    border-bottom: 1px solid #e0e0e0; /* Linha fina para separar do conteúdo */
+}
+
+header h1 {
+    color: var(--cor-primaria);
+    font-weight: 700;
+    margin: 0;
+}
+
+header p {
+    color: #666;
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+/* Estilização do rodapé no final da página */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* 3. LAYOUT PRINCIPAL */
+/* 'main' é o container de todo o conteúdo principal (os cards) */
+main {
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box; /* Garante que o padding não adicione largura extra */
+}
+
+/* 'dashboard-grid' organiza os cards em uma grelha responsiva */
+.dashboard-grid {
+    display: grid;
+    /* Cria colunas que se ajustam automaticamente. Cada card terá no mínimo 400px. */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px; /* Espaçamento entre os cards */
+    align-items: start; /* Impede que cards menores se estiquem para igualar a altura dos maiores */
+}
+
+/* 4. ESTILO DOS CARDS */
+/* Estilo base para cada card */
+.card {
+    background-color: var(--cor-card);
+    padding: 25px;
+    border-radius: var(--borda-radius);
+    box-shadow: var(--sombra-card);
+    display: flex;
+    flex-direction: column; /* Organiza o conteúdo do card verticalmente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animação suave ao passar o mouse */
+    overflow: hidden; /* Garante que nada "vaze" para fora do card */
+}
+
+/* Efeito ao passar o mouse sobre um card */
+.card:hover {
+    transform: translateY(-5px); /* Move o card ligeiramente para cima */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Aumenta a sombra */
+}
+
+/* Título de cada card (ex: "População") */
+.card h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    display: flex; /* Permite alinhar o ícone com o texto */
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilo do ícone SVG dentro do título */
+.card h2 svg {
+    stroke: var(--cor-secundaria);
+    width: 24px;
+    height: 24px;
+}
+
+/* 5. BOTÕES DE ANO (SLICER) */
+/* Container dos botões de ano */
+.year-slicer {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--cor-fundo);
+}
+
+/* Estilo de cada botão de ano */
+.year-slicer button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.year-slicer button:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+/* Estilo do botão de ano que está ativo (selecionado) */
+.year-slicer button.active {
+    background-color: var(--cor-secundaria);
+    color: white;
+    border-color: var(--cor-secundaria);
+}
+
+/* 6. GRELHA DE DADOS INTERNA */
+/* Estilo da grelha que contém os dados e o cabeçalho das localidades */
+.indicator-grid, .location-header {
+    display: grid;
+    /* Define 4 colunas: a primeira se ajusta ao texto, as outras 3 dividem o espaço restante */
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    gap: 12px 15px;
+    align-items: center; /* Alinha verticalmente o conteúdo de cada linha */
+}
+
+.indicator-grid {
+    margin-bottom: 15px;
+}
+
+/* Regra para a PRIMEIRA COLUNA de CADA LINHA da grelha (nomes dos indicadores) */
+.indicator-grid span:nth-child(4n + 1) {
+    text-align: left; /* Alinha à esquerda */
+    font-weight: 400;
+    color: #555;
+    white-space: nowrap; /* Impede que o texto quebre em duas linhas */
+    font-size: 0.95rem;
+}
+
+/* Regra para TODAS as outras colunas (os números) */
+.indicator-grid span {
+    text-align: right; /* Alinha à direita */
+    font-size: 1.15rem; 
+    font-weight: 600;
+}
+
+/* Estilo especial para os dados de SJB, que recebem a classe .highlight-data */
+.indicator-grid span.highlight-data {
+    color: var(--cor-destaque);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* 7. CABEÇALHO DAS LOCALIDADES */
+/* Estilo para a linha inferior com "SJB", "SC", "Brasil" */
+.location-header {
+    font-weight: 600;
+    color: var(--cor-primaria);
+    border-top: 1px solid var(--cor-fundo);
+    padding-top: 15px;
+    margin-top: auto; /* Empurra este elemento para o fundo do card */
+    font-size: 0.9em;
+}
+
+.location-header span {
+    text-align: right; /* Alinha os títulos à direita */
+}
+
+/* 8. MEDIA QUERY PARA RESPONSIVIDADE */
+/* As regras dentro deste bloco só serão aplicadas em ecrãs com 768px de largura ou menos (ex: telemóveis e tablets na vertical). */
+@media (max-width: 768px) {
+
+    /* Reduz o espaçamento geral em ecrãs pequenos */
+    main {
+        padding: 15px;
+    }
+
+    /* Altera a grelha para mostrar apenas UMA coluna, empilhando os cards */
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Força uma única coluna */
+        gap: 20px;
+    }
+
+    /* Ajusta o padding e o tamanho da fonte nos cards para ecrãs menores */
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 1.1rem;
+    }
+
+    .indicator-grid span {
+        font-size: 1rem; /* Reduz ligeiramente o tamanho da fonte dos números */
+    }
+
+    .indicator-grid span.highlight-data {
+        font-size: 1.1rem; /* Reduz também o tamanho da fonte de destaque */
+    }
+
+    /* Ajusta o tamanho da fonte do cabeçalho principal */
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+}
